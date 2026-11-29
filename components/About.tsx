@@ -1,77 +1,43 @@
 
-import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
-import {
-  ArrowUpRight,
-  Target,
-  Eye,
-  Code2,
-  ShieldCheck,
-  Layers3,
-  MessagesSquare,
-  Lightbulb,
-  Headphones,
-  MapPin,
-  Globe,
-  type LucideIcon,
-} from "lucide-react";
-
-interface CompanyValue {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  color: string;
-  background: string;
-}
-
-const values: CompanyValue[] = [
+const strengths = [
   {
+    number: "01",
     title: "Engineering Excellence",
     description:
       "Clean code, modern architecture and thoughtful engineering practices.",
-    icon: Code2,
-    color: "text-violet-400",
-    background: "bg-violet-500/10",
   },
   {
+    number: "02",
     title: "Security First",
     description:
       "Security-conscious development practices throughout the project lifecycle.",
-    icon: ShieldCheck,
-    color: "text-emerald-400",
-    background: "bg-emerald-500/10",
   },
   {
+    number: "03",
     title: "Scalable Solutions",
     description:
       "Flexible applications designed to evolve with your business requirements.",
-    icon: Layers3,
-    color: "text-cyan-400",
-    background: "bg-cyan-500/10",
   },
   {
+    number: "04",
     title: "Transparent Communication",
     description:
       "Clear expectations, honest discussions and regular project updates.",
-    icon: MessagesSquare,
-    color: "text-blue-400",
-    background: "bg-blue-500/10",
   },
   {
+    number: "05",
     title: "Innovation Driven",
     description:
       "Practical use of modern technologies to solve meaningful business problems.",
-    icon: Lightbulb,
-    color: "text-amber-400",
-    background: "bg-amber-500/10",
   },
   {
+    number: "06",
     title: "Ongoing Support",
     description:
       "Maintenance and technical support tailored to agreed project requirements.",
-    icon: Headphones,
-    color: "text-pink-400",
-    background: "bg-pink-500/10",
   },
 ];
 
@@ -79,280 +45,213 @@ export default function About() {
   return (
     <section
       id="about"
-      aria-labelledby="about-title"
-      className="relative isolate overflow-hidden
-                 border-y border-white/5 section-padding"
+      className="relative overflow-hidden bg-[#0B1020] py-24 lg:py-32"
     >
-      {/* Background Effects */}
+      {/* Ambient Background */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-                   -left-48 top-0 -z-10 h-[500px]
-                   w-[500px] rounded-full
-                   bg-violet-600/10 blur-[130px]"
-      />
+      <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-violet-600/10 blur-[160px]" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-                   -right-48 bottom-0 -z-10 h-[450px]
-                   w-[450px] rounded-full
-                   bg-cyan-500/10 blur-[130px]"
-      />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[160px]" />
 
-      <div className="section-container">
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
 
-        {/* Company Introduction */}
+        {/* Main About Section */}
 
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
-          {/* Left Content */}
+          {/* Realistic Corporate Photography */}
 
-          <div>
+          <div className="relative">
 
-            <span
-              className="inline-flex rounded-full
-                         border border-violet-500/20
-                         bg-violet-500/10 px-4 py-2
-                         text-xs font-semibold uppercase
-                         tracking-[0.2em] text-violet-400"
-            >
-              Who We Are
-            </span>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 sm:aspect-[5/4] lg:aspect-[4/5]">
 
-            <h2
-              id="about-title"
-              className="mt-6 text-4xl font-bold
-                         leading-tight tracking-tight
-                         md:text-5xl lg:text-6xl"
-            >
-              Your Technology Partner for a
+              <Image
+                src="/images/about/team.webp"
+                alt="Illustrative technology team collaborating in a modern workspace"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
 
-              <span
-                className="mt-2 block bg-gradient-to-r
-                           from-violet-400 to-cyan-400
-                           bg-clip-text text-transparent"
-              >
-                Digital Tomorrow.
-              </span>
-            </h2>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080D1B] via-transparent to-transparent" />
 
-            <p
-              className="mt-6 text-base leading-relaxed
-                         text-slate-400 md:text-lg"
-            >
-              SYRVEX Technologies is a technology-driven
-              business focused on building scalable software,
-              modern web applications, and meaningful
-              digital experiences.
-            </p>
+              <div className="absolute bottom-0 left-0 right-0 p-8">
 
-            <p
-              className="mt-4 text-base leading-relaxed
-                         text-slate-400"
-            >
-              Our approach combines software engineering,
-              thoughtful design, and practical innovation
-              to help businesses transform their ideas
-              into reliable digital solutions.
-            </p>
-
-            {/* Company Location */}
-
-            <div className="mt-8 space-y-4">
-
-              <div className="flex items-center gap-3">
-                <MapPin
-                  size={21}
-                  className="text-cyan-400"
-                  aria-hidden="true"
-                />
-
-                <span className="text-sm text-slate-300">
-                  Based in Pune, Maharashtra, India
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-300">
+                  Technology With Purpose
                 </span>
-              </div>
 
-              <div className="flex items-center gap-3">
-                <Globe
-                  size={21}
-                  className="text-cyan-400"
-                  aria-hidden="true"
-                />
+                <h3 className="mt-3 text-2xl font-bold text-white md:text-3xl">
+                  Building the Future,
+                  <br />
+                  One Solution at a Time.
+                </h3>
 
-                <span className="text-sm text-slate-300">
-                  Open to domestic and international projects
-                </span>
               </div>
 
             </div>
 
-            <Link
-              href="/#contact"
-              className="btn-primary mt-9"
-            >
-              Work With Us
-              <ArrowUpRight size={19} />
-            </Link>
+            {/* Decorative Brand Detail */}
+
+            <div className="absolute -bottom-5 -right-4 hidden h-28 w-28 rounded-2xl border border-violet-500/30 bg-violet-500/10 backdrop-blur-xl sm:flex sm:items-center sm:justify-center">
+
+              <Image
+                src="/brand/logo-icon.svg"
+                alt="SYRVEX"
+                width={65}
+                height={65}
+              />
+
+            </div>
 
           </div>
 
-          {/* Mission and Vision */}
+          {/* Company Introduction */}
 
-          <div className="grid gap-6">
+          <div>
 
-            {/* Mission */}
+            <div className="mb-6 flex items-center gap-3">
 
-            <article
-              className="group rounded-3xl border
-                         border-white/10 bg-[#111827]/80
-                         p-7 transition-colors
-                         hover:border-violet-500/40
-                         md:p-9"
-            >
-              <div
-                className="flex h-14 w-14 items-center
-                           justify-center rounded-2xl
-                           bg-violet-500/10"
-              >
-                <Target
-                  size={29}
-                  className="text-violet-400"
-                  aria-hidden="true"
-                />
+              <span className="h-px w-10 bg-violet-500" />
+
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+                About SYRVEX Technologies
+              </span>
+
+            </div>
+
+            <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl xl:text-6xl">
+
+              Engineering Excellence.
+
+              <span className="mt-2 block bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+                Real Business Impact.
+              </span>
+
+            </h2>
+
+            <p className="mt-7 text-base leading-8 text-slate-400 lg:text-lg">
+              SYRVEX Technologies is a technology solutions
+              company focused on building reliable, scalable
+              and meaningful digital products for modern
+              businesses.
+            </p>
+
+            <p className="mt-5 text-base leading-8 text-slate-400">
+              We combine modern software engineering,
+              thoughtful design and business-focused
+              technology to help organizations solve
+              complex challenges and create better
+              digital experiences.
+            </p>
+
+            <p className="mt-5 text-base leading-8 text-slate-400">
+              From enterprise applications and web platforms
+              to cloud infrastructure and business automation,
+              our approach is centered on quality,
+              transparency and long-term value.
+            </p>
+
+            {/* Business Focus */}
+
+            <div className="mt-9 grid grid-cols-2 gap-5 border-y border-white/10 py-7">
+
+              <div>
+                <p className="text-3xl font-bold text-violet-400">
+                  End-to-End
+                </p>
+
+                <p className="mt-2 text-sm text-slate-400">
+                  Technology Solutions
+                </p>
               </div>
 
-              <h3 className="mt-6 text-2xl font-bold">
-                Our Mission
-              </h3>
+              <div className="border-l border-white/10 pl-5">
+                <p className="text-3xl font-bold text-cyan-400">
+                  Business First
+                </p>
 
-              <p className="mt-4 leading-relaxed text-slate-400">
-                To deliver reliable, accessible and
-                innovative technology solutions that
-                solve real business challenges and
-                create sustainable value for our customers.
-              </p>
-            </article>
-
-            {/* Vision */}
-
-            <article
-              className="group rounded-3xl border
-                         border-white/10 bg-[#111827]/80
-                         p-7 transition-colors
-                         hover:border-cyan-500/40
-                         md:p-9"
-            >
-              <div
-                className="flex h-14 w-14 items-center
-                           justify-center rounded-2xl
-                           bg-cyan-500/10"
-              >
-                <Eye
-                  size={29}
-                  className="text-cyan-400"
-                  aria-hidden="true"
-                />
+                <p className="mt-2 text-sm text-slate-400">
+                  Engineering Approach
+                </p>
               </div>
 
-              <h3 className="mt-6 text-2xl font-bold">
-                Our Vision
-              </h3>
+            </div>
 
-              <p className="mt-4 leading-relaxed text-slate-400">
-                To become a trusted technology partner
-                for ambitious businesses by combining
-                engineering excellence, continuous
-                learning and customer-focused innovation.
-              </p>
-            </article>
+            <a
+              href="#contact"
+              className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-violet-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+            >
+              Let's Build Something Together
+
+              <ArrowUpRight
+                size={19}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
 
           </div>
 
         </div>
 
-        {/* Why Choose Us */}
+        {/* Why Choose SYRVEX */}
 
-        <div className="mt-24">
+        <div className="mt-28 lg:mt-36">
 
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mb-14 max-w-3xl">
 
-            <span
-              className="text-xs font-semibold uppercase
-                         tracking-[0.2em] text-violet-400"
-            >
-              What Makes Us Different
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+              Why Choose SYRVEX
             </span>
 
-            <h2
-              className="mt-5 text-4xl font-bold
-                         tracking-tight md:text-5xl"
-            >
-              Why Choose
+            <h2 className="mt-5 text-3xl font-bold leading-tight text-white md:text-5xl">
+              More Than Development.
 
-              <span className="text-violet-400">
-                {" "}SYRVEX?
+              <span className="mt-2 block text-slate-400">
+                A Technology Partner.
               </span>
             </h2>
 
-            <p className="mt-5 leading-relaxed text-slate-400">
-              Our development approach is built around
-              quality, transparency, and long-term
-              business value.
+            <p className="mt-5 text-base leading-7 text-slate-400">
+              Our engineering principles are designed
+              to support sustainable digital growth.
             </p>
 
           </div>
 
-          {/* Company Values */}
+          {/* Minimal Numbered Values */}
 
-          <div
-            className="mt-12 grid grid-cols-1 gap-6
-                       sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {values.map((value) => {
-              const Icon = value.icon;
+          <div className="grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
 
-              return (
-                <article
-                  key={value.title}
-                  className="group rounded-2xl border
-                             border-white/10
-                             bg-[#111827]/80 p-7
-                             transition-all duration-300
-                             hover:-translate-y-1
-                             hover:border-violet-500/40"
-                >
-                  <div
-                    className={`flex h-12 w-12
-                      items-center justify-center
-                      rounded-xl ${value.background}`}
-                  >
-                    <Icon
-                      size={25}
-                      className={value.color}
-                      aria-hidden="true"
-                    />
-                  </div>
+            {strengths.map((strength) => (
 
-                  <h3 className="mt-5 text-xl font-bold">
-                    {value.title}
-                  </h3>
+              <article
+                key={strength.number}
+                className="group border-t border-white/10 py-8 transition-colors hover:border-violet-500"
+              >
 
-                  <p
-                    className="mt-3 text-sm leading-relaxed
-                               text-slate-400"
-                  >
-                    {value.description}
-                  </p>
-                </article>
-              );
-            })}
+                <span className="text-sm font-semibold tracking-widest text-violet-400">
+                  {strength.number} /
+                </span>
+
+                <h3 className="mt-5 text-xl font-bold text-white transition-colors group-hover:text-violet-300">
+                  {strength.title}
+                </h3>
+
+                <p className="mt-3 max-w-sm text-sm leading-7 text-slate-400">
+                  {strength.description}
+                </p>
+
+              </article>
+
+            ))}
+
           </div>
 
         </div>
 
       </div>
+
     </section>
   );
 }

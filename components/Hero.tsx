@@ -1,391 +1,290 @@
 
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-
 import {
   ArrowUpRight,
+  ArrowDown,
   ArrowRight,
-  Code2,
-  Cloud,
-  Bot,
-  Layers3,
-  ShieldCheck,
-  CheckCircle2,
 } from "lucide-react";
 
-const technologies = [
-  ".NET",
-  "React",
-  "Angular",
-  "Next.js",
-  "TypeScript",
-  "SQL Server",
-  "Azure",
-  "Docker",
-];
-
 const capabilities = [
-  "Scalable Architecture",
-  "Modern UI/UX",
-  "Secure Development",
-];
-
-const floatingCards = [
   {
-    title: "Development",
-    icon: Code2,
-    color: "text-violet-400",
-    position: "left-0 top-[15%]",
+    number: "01",
+    title: "Software Engineering",
+    description: "Reliable enterprise applications",
   },
   {
-    title: "Cloud",
-    icon: Cloud,
-    color: "text-cyan-400",
-    position: "right-0 top-[12%]",
+    number: "02",
+    title: "Digital Innovation",
+    description: "Modern digital experiences",
   },
   {
-    title: "Architecture",
-    icon: Layers3,
-    color: "text-blue-400",
-    position: "bottom-[12%] left-0",
+    number: "03",
+    title: "Cloud Solutions",
+    description: "Scalable infrastructure",
   },
   {
-    title: "Automation",
-    icon: Bot,
-    color: "text-purple-400",
-    position: "bottom-[8%] right-0",
+    number: "04",
+    title: "Business Automation",
+    description: "Intelligent digital workflows",
   },
 ];
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="home"
-      aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden"
+      className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden bg-[#080D1B]"
     >
-      {/* Background Effects */}
+      {/* Cinematic Background Image */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0
-                   -z-10 hero-glow grid-background"
-      />
+      <div className="absolute inset-0 -z-20">
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40
-                   top-0 -z-10 h-[450px] w-[450px]
-                   rounded-full bg-violet-600/10 blur-[120px]"
-      />
+        <Image
+          src="/images/hero/hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40
-                   bottom-0 -z-10 h-[450px] w-[450px]
-                   rounded-full bg-cyan-500/10 blur-[120px]"
-      />
+      </div>
 
-      <div className="section-container">
+      {/* Dark Cinematic Overlays */}
 
-        <div
-          className="grid min-h-[650px] items-center
-                     gap-12 py-20 lg:grid-cols-2 lg:py-24"
-        >
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080D1B] via-[#080D1B]/90 to-[#080D1B]/35" />
 
-          {/* LEFT CONTENT */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080D1B] via-transparent to-[#080D1B]/40" />
 
-          <motion.div
-            initial={reduceMotion ? false : {
-              opacity: 0,
-              y: 25,
-            }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.7,
-            }}
-            className="relative z-10"
-          >
+      <div className="absolute inset-0 -z-10 bg-[#080D1B]/20" />
 
-            {/* Availability */}
+      {/* Ambient Brand Lighting */}
 
-            <div
-              className="mb-7 inline-flex items-center gap-2
-                         rounded-full border border-emerald-500/20
-                         bg-emerald-500/5 px-4 py-2"
-            >
-              <span
-                className="h-2 w-2 rounded-full
-                           bg-emerald-400"
-              />
+      <div className="pointer-events-none absolute -left-48 top-24 -z-10 h-[500px] w-[500px] rounded-full bg-violet-600/15 blur-[180px]" />
 
-              <span
-                className="text-xs font-medium
-                           text-emerald-300 sm:text-sm"
-              >
+      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[180px]" />
+
+      {/* Main Container */}
+
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-12 pt-36 lg:px-12 lg:pt-44">
+
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+
+          {/* Hero Content */}
+
+          <div className="max-w-4xl">
+
+            {/* Availability Badge */}
+
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 backdrop-blur-md">
+
+              <span className="relative flex h-2 w-2">
+
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+
+              </span>
+
+              <span className="text-xs font-medium tracking-wide text-emerald-300">
                 Available for new projects
               </span>
+
             </div>
 
-            {/* Main Heading */}
+            {/* Company Identity */}
 
-            <h1
-              id="hero-title"
-              className="text-5xl font-bold leading-[1.08]
-                         tracking-tight sm:text-6xl
-                         xl:text-7xl"
-            >
+            <div className="mt-8 flex items-center gap-3">
+
+              <span className="h-px w-10 bg-violet-400" />
+
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-300">
+                SYRVEX Technologies
+              </span>
+
+            </div>
+
+            {/* Main Headline */}
+
+            <h1 className="mt-6 text-5xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[88px]">
+
               Engineering the
 
-              <span
-                className="mt-2 block bg-gradient-to-r
-                           from-violet-400 via-purple-400
-                           to-cyan-400 bg-clip-text
-                           text-transparent"
-              >
+              <span className="mt-2 block bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
                 Digital Future.
               </span>
+
             </h1>
 
-            {/* Business Description */}
+            {/* Hero Description */}
 
-            <p
-              className="mt-7 max-w-xl text-base
-                         leading-relaxed text-slate-400
-                         sm:text-lg"
-            >
-              We build scalable software, modern
-              websites, and intelligent digital
-              solutions designed to help businesses
-              grow, innovate, and succeed.
+            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg lg:text-xl">
+
+              We build scalable software, intelligent digital
+              products and modern technology solutions that
+              help businesses innovate, grow and move forward.
+
             </p>
 
-            {/* CTA Buttons */}
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400 lg:text-base">
 
-            <div
-              className="mt-9 flex flex-col
-                         gap-4 sm:flex-row"
-            >
-              <Link
-                href="/#contact"
-                className="btn-primary"
+              From enterprise applications to cloud-powered
+              digital experiences, we turn complex business
+              requirements into meaningful technology solutions.
+
+            </p>
+
+            {/* Primary Actions */}
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+
+              <a
+                href="#contact"
+                className="group inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-8 py-4 text-sm font-semibold text-white shadow-xl shadow-violet-600/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-violet-600/40 motion-reduce:transform-none"
               >
+
                 Start Your Project
 
-                <ArrowUpRight size={20} />
-              </Link>
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
 
-              <Link
-                href="/#services"
-                className="btn-secondary"
+              </a>
+
+              <a
+                href="#portfolio"
+                className="group inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-violet-400/50 hover:bg-white/10"
               >
-                Explore Services
 
-                <ArrowRight size={19} />
-              </Link>
+                Explore Our Work
+
+                <ArrowRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+
+              </a>
+
             </div>
 
-            {/* Development Capabilities */}
+            {/* Core Technology Labels */}
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              {capabilities.map((item) => (
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+
+              {[
+                "Enterprise Software",
+                "Web & Mobile",
+                "AI & Automation",
+              ].map((item) => (
+
                 <div
                   key={item}
-                  className="flex items-center gap-2
-                             text-xs text-slate-400"
+                  className="flex items-center gap-2 text-xs font-medium text-slate-400"
                 >
-                  <CheckCircle2
-                    size={16}
-                    className="text-emerald-400"
-                    aria-hidden="true"
-                  />
+
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
 
                   {item}
+
                 </div>
+
               ))}
+
             </div>
-          </motion.div>
 
-          {/* RIGHT BRAND VISUAL */}
+          </div>
 
-          <div
-            aria-hidden="true"
-            className="relative mx-auto aspect-square
-                       w-full max-w-[500px]"
-          >
+          {/* Premium Brand Feature */}
 
-            {/* Background Glow */}
+          <div className="relative hidden min-h-[420px] items-center justify-center lg:flex">
 
-            <div
-              className="absolute inset-[12%]
-                         rounded-full bg-violet-600/20
-                         blur-[80px]"
-            />
+            <div className="absolute h-[300px] w-[300px] rounded-full bg-violet-500/10 blur-[100px]" />
 
-            <div
-              className="absolute inset-[25%]
-                         rounded-full bg-cyan-500/10
-                         blur-[60px]"
-            />
+            <div className="relative w-full max-w-[380px] rounded-3xl border border-white/10 bg-[#080D1B]/45 p-12 text-center shadow-2xl backdrop-blur-xl">
 
-            {/* Orbit Rings */}
+              <div className="absolute left-0 right-0 top-0 mx-auto h-px w-2/3 bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
 
-            <div
-              className="absolute inset-[8%]
-                         rounded-full border
-                         border-violet-500/15"
-            />
-
-            <div
-              className="absolute inset-[17%]
-                         rounded-full border
-                         border-cyan-500/20"
-            />
-
-            <div
-              className="absolute inset-[28%]
-                         rounded-full border
-                         border-white/10"
-            />
-
-            <motion.div
-              animate={
-                reduceMotion
-                  ? { rotate: 0 }
-                  : { rotate: 360 }
-              }
-              transition={{
-                duration: 35,
-                repeat: reduceMotion ? 0 : Infinity,
-                ease: "linear",
-              }}
-              className="absolute inset-[8%]
-                         rounded-full border
-                         border-dashed border-violet-400/30"
-            >
-              <span
-                className="absolute left-1/2 top-0
-                           h-3 w-3 rounded-full
-                           bg-cyan-400
-                           shadow-[0_0_20px_#06b6d4]"
-              />
-            </motion.div>
-
-            {/* Main Logo */}
-
-            <motion.div
-              animate={
-                reduceMotion
-                  ? { y: 0 }
-                  : { y: [0, -12, 0] }
-              }
-              transition={{
-                duration: 5,
-                repeat: reduceMotion ? 0 : Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute inset-0 flex
-                         items-center justify-center"
-            >
               <Image
                 src="/brand/logo-icon.svg"
-                alt=""
-                width={300}
-                height={300}
-                priority
-                unoptimized
-                className="h-auto w-[58%]
-                           drop-shadow-[0_0_35px_rgba(124,58,237,0.45)]"
+                alt="SYRVEX Technologies brand symbol"
+                width={200}
+                height={200}
+                className="mx-auto h-auto w-44 drop-shadow-[0_0_35px_rgba(139,92,246,0.4)]"
               />
-            </motion.div>
 
-            {/* Floating Cards */}
+              <p className="mt-8 text-2xl font-bold tracking-[0.25em] text-white">
+                SYRVEX
+              </p>
 
-            {floatingCards.map((card, index) => {
-              const Icon = card.icon;
+              <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.4em] text-slate-400">
+                Technologies
+              </p>
 
-              return (
-                <motion.div
-                  key={card.title}
-                  animate={
-                    reduceMotion
-                      ? { y: 0 }
-                      : { y: [0, -8, 0] }
-                  }
-                  transition={{
-                    duration: 4.5 + index,
-                    repeat: reduceMotion ? 0 : Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className={`absolute ${card.position}
-                    flex items-center gap-2 rounded-xl
-                    border border-white/10
-                    bg-[#111827]/90 px-3 py-3
-                    shadow-xl backdrop-blur-xl sm:px-4`}
-                >
-                  <Icon
-                    size={20}
-                    className={card.color}
-                  />
+              <div className="my-7 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-                  <span
-                    className="text-[10px] font-medium
-                               text-slate-200 sm:text-xs"
-                  >
-                    {card.title}
-                  </span>
-                </motion.div>
-              );
-            })}
+              <p className="text-sm leading-6 text-slate-300">
+                Engineering the Digital Future.
+              </p>
 
-            {/* Security Icon */}
+              <div className="mt-5 flex items-center justify-center gap-2">
 
-            <div
-              className="absolute left-1/2 top-[3%]
-                         -translate-x-1/2 text-slate-500"
-            >
-              <ShieldCheck size={24} />
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+
+              </div>
+
             </div>
 
           </div>
+
         </div>
 
-        {/* TECHNOLOGY STACK */}
+        {/* Business Capabilities */}
 
-        <div
-          className="border-t border-white/10
-                     py-9 text-center"
-        >
-          <p
-            className="text-xs font-medium uppercase
-                       tracking-[0.25em] text-slate-400"
-          >
-            Technologies we work with
-          </p>
+        <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-9 lg:mt-24 lg:grid-cols-4">
 
-          <div
-            className="mt-7 flex flex-wrap items-center
-                       justify-center gap-x-10 gap-y-5"
-          >
-            {technologies.map((technology) => (
-              <span
-                key={technology}
-                className="font-semibold text-slate-400
-                           transition-colors hover:text-white
-                           sm:text-lg"
-              >
-                {technology}
+          {capabilities.map((capability) => (
+
+            <div key={capability.number}>
+
+              <span className="text-xs font-semibold tracking-widest text-violet-400">
+                {capability.number} /
               </span>
-            ))}
-          </div>
+
+              <h2 className="mt-3 text-base font-semibold text-white lg:text-lg">
+                {capability.title}
+              </h2>
+
+              <p className="mt-2 text-xs leading-6 text-slate-400 lg:text-sm">
+                {capability.description}
+              </p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+        {/* Scroll Indicator */}
+
+        <div className="mt-12 hidden justify-center lg:flex">
+
+          <a
+            href="#services"
+            aria-label="Explore our services"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-400 transition-colors hover:border-violet-400 hover:text-white"
+          >
+            <ArrowDown size={19} />
+          </a>
+
         </div>
 
       </div>
+
     </section>
   );
 }

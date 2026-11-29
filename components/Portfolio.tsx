@@ -1,232 +1,177 @@
 
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
-import { motion } from "motion/react";
-
-const categories = [
-  "All Projects",
-  "FinTech",
-  "Healthcare",
-  "Real Estate",
-  "E-commerce",
-] as const;
-
-type Category = (typeof categories)[number];
-
-const projects = [
-  {
-    id: 1,
-    name: "LoanFlow",
-    category: "FinTech",
-    industry: "Banking & FinTech",
-    description:
-      "Loan management and repayment tracking platform.",
-    image: "/projects/loanflow.png",
-    status: "In Development",
-    technologies: [".NET", "Angular", "SQL Server"],
-  },
-  {
-    id: 2,
-    name: "MediTrack",
-    category: "Healthcare",
-    industry: "Healthcare",
-    description:
-      "Patient and healthcare operations management.",
-    image: "/projects/meditrack.png",
-    status: "Concept Project",
-    technologies: [".NET", "React", "SQL Server"],
-  },
-  {
-    id: 3,
-    name: "PropertyHub",
-    category: "Real Estate",
-    industry: "Real Estate",
-    description:
-      "Property and resident management platform.",
-    image: "/projects/propertyhub.png",
-    status: "Concept Project",
-    technologies: ["ASP.NET Core", "React", "SQL Server"],
-  },
-  {
-    id: 4,
-    name: "ShopStream",
-    category: "E-commerce",
-    industry: "Retail & E-commerce",
-    description:
-      "E-commerce and order management platform.",
-    image: "/projects/shopstream.png",
-    status: "Concept Project",
-    technologies: ["Next.js", ".NET", "SQL Server"],
-  },
-];
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { projects } from "../lib/data/projects";
+import ProjectDashboard from "./ProjectDashboard";
 
 export default function Portfolio() {
-  const [activeCategory, setActiveCategory] =
-    useState<Category>("All Projects");
-
-  const filteredProjects =
-    activeCategory === "All Projects"
-      ? projects
-      : projects.filter(
-          (project) =>
-            project.category === activeCategory
-        );
-
   return (
     <section
       id="portfolio"
-      className="section-padding relative overflow-hidden"
+      className="relative overflow-hidden bg-[#080D1B] py-24 lg:py-32"
     >
-      <div className="section-container">
+
+      <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-violet-600/10 blur-[160px]" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[160px]" />
+
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
 
         {/* Section Header */}
 
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="text-xs font-semibold uppercase
-                           tracking-[0.2em] text-violet-400">
-            Our Work
-          </span>
+        <div className="mb-16 max-w-4xl">
 
-          <h2 className="mt-6 text-4xl font-bold
-                         tracking-tight md:text-5xl">
-            Ideas Transformed Into
+          <div className="mb-5 flex items-center gap-3">
 
-            <span className="mt-2 block bg-gradient-to-r
-                             from-violet-400 to-cyan-400
-                             bg-clip-text text-transparent">
-              Digital Solutions.
+            <span className="h-px w-10 bg-violet-500" />
+
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+              Our Featured Projects
             </span>
+
+          </div>
+
+          <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
+
+            Engineering Ideas.
+
+            <span className="mt-2 block bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+              Building Digital Products.
+            </span>
+
           </h2>
 
-          <p className="mt-5 text-lg text-slate-400">
-            Explore our software concepts and
-            ongoing development initiatives.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400 lg:text-lg">
+            Explore our featured software projects and product
+            concepts across multiple business domains,
+            designed around modern engineering practices.
           </p>
-        </div>
-
-        {/* Category Filters */}
-
-        <div className="mt-10 flex flex-wrap
-                        justify-center gap-3">
-
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-              className={`rounded-full border px-5 py-2.5
-                text-sm font-medium transition-colors
-                ${
-                  activeCategory === category
-                    ? "border-violet-500 bg-violet-600 text-white"
-                    : "border-white/10 bg-[#111827] text-slate-400 hover:text-white"
-                }`}
-            >
-              {category}
-            </button>
-          ))}
 
         </div>
 
-        {/* Project Cards */}
+        {/* Portfolio Projects */}
 
-        <div className="mt-12 grid grid-cols-1
-                        gap-6 md:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
 
-          {filteredProjects.map((project) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="group overflow-hidden
-                         rounded-3xl border border-white/10
-                         bg-[#111827]
-                         transition-colors duration-300
-                         hover:border-violet-500/40"
+          {projects.map((project) => (
+
+            <article
+              key={project.slug}
+              className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101625] transition-all duration-500 hover:border-violet-500/40 hover:shadow-2xl"
             >
 
-              {/* Project Image */}
+              {/* Software Dashboard Preview */}
 
-              <div className="relative aspect-[16/10]
-                              overflow-hidden bg-[#1e293b]">
+              <div
+                className="overflow-hidden border-b border-white/10 p-5 sm:p-8"
+                style={{
+                  background: `linear-gradient(145deg, ${project.color}25, #080D1B)`,
+                }}
+              >
 
-                <Image
-                  src={project.image}
-                  alt={`${project.name} dashboard concept preview`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform
-                             duration-500
-                             motion-safe:group-hover:scale-105"
-                />
+                <div className="transition-transform duration-500 group-hover:scale-[1.025]">
 
-                <span className="absolute bottom-3 right-3
-                                 rounded-lg bg-black/70
-                                 px-3 py-1.5 text-xs
-                                 text-white">
-                  Concept Preview
-                </span>
+                  <ProjectDashboard project={project} />
+
+                </div>
+
+                <p className="mt-3 text-center text-[10px] tracking-wide text-slate-400">
+                  Illustrative product preview · Sample data
+                </p>
 
               </div>
 
-              {/* Project Details */}
+              {/* Project Information */}
 
-              <div className="p-6 md:p-7">
+              <div className="flex flex-1 flex-col p-7 lg:p-8">
 
-                <p className="text-sm text-slate-300">
-                  {project.industry}
-                </p>
+                <span
+                  className="text-xs font-semibold uppercase tracking-[0.2em]"
+                  style={{ color: project.color }}
+                >
+                  {project.category}
+                </span>
 
-                <h3 className="mt-3 text-2xl font-bold
-                               text-white">
+                <h3 className="mt-3 text-3xl font-bold text-white">
                   {project.name}
                 </h3>
 
-                <p className="mt-3 text-base
-                              leading-relaxed text-slate-400">
+                <p className="mt-2 text-base font-medium text-slate-300">
+                  {project.title}
+                </p>
+
+                <p className="mt-4 text-sm leading-7 text-slate-400">
                   {project.description}
                 </p>
 
-                {/* Project Status */}
+                {/* Technology Stack */}
 
-                <div className="mt-4">
-                  <span
-                    className={`rounded-full px-3 py-1.5
-                      text-xs font-semibold
-                      ${
-                        project.status === "In Development"
-                          ? "bg-emerald-500/10 text-emerald-400"
-                          : "bg-white/5 text-slate-300"
-                      }`}
-                  >
-                    {project.status}
-                  </span>
+                <div className="mb-8 mt-6 flex flex-wrap gap-2">
+
+                  {project.technologies.map((technology) => (
+
+                    <span
+                      key={technology}
+                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300"
+                    >
+                      {technology}
+                    </span>
+
+                  ))}
+
                 </div>
 
-                {/* Divider */}
+                {/* Project CTA */}
 
-                <div className="my-6 h-px
-                                bg-white/10" />
+                <div className="mt-auto border-t border-white/10 pt-5">
 
-                {/* Technologies */}
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="flex items-center justify-between text-sm font-semibold transition-colors hover:text-white"
+                    style={{ color: project.color }}
+                  >
 
-                <p className="text-sm font-medium
-                              text-violet-400">
-                  {project.technologies.join(" • ")}
-                </p>
+                    View Project Details
+
+                    <ArrowUpRight
+                      size={20}
+                      className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
+
+                  </Link>
+
+                </div>
 
               </div>
 
-            </motion.article>
+            </article>
+
           ))}
+
+        </div>
+
+        {/* Portfolio CTA */}
+
+        <div className="mt-14 text-center">
+
+          <p className="mb-6 text-slate-400">
+            Have a similar project in mind?
+          </p>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-3 rounded-xl bg-violet-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+          >
+            Let's Discuss Your Project
+
+            <ArrowUpRight size={18} />
+
+          </a>
 
         </div>
 
       </div>
+
     </section>
   );
 }

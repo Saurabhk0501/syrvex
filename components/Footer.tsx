@@ -1,505 +1,254 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
 import {
+  ArrowUpRight,
+  ArrowUp,
   Mail,
   MapPin,
   Globe,
-  ArrowUpRight,
-  Code2,
-  ArrowUp,
 } from "lucide-react";
 
-// Quick Navigation Links
-
-const quickLinks = [
-  { name: "Home", href: "/" },
+const companyLinks = [
   { name: "About Us", href: "/#about" },
   { name: "Our Services", href: "/#services" },
   { name: "Technologies", href: "/#technologies" },
   { name: "Industries", href: "/#industries" },
-  { name: "Portfolio", href: "/#portfolio" },
+  { name: "Our Projects", href: "/#portfolio" },
   { name: "Our Process", href: "/#process" },
   { name: "Contact Us", href: "/#contact" },
 ];
 
-// Service Links
-
 const services = [
-  {
-    name: "Software Development",
-    href: "/#software-development",
-  },
-  {
-    name: "Web Development",
-    href: "/#web-development",
-  },
-  {
-    name: "Mobile App Development",
-    href: "/#mobile-development",
-  },
-  {
-    name: "E-commerce & Shopify",
-    href: "/#ecommerce-development",
-  },
-  {
-    name: "AI & Automation",
-    href: "/#ai-automation",
-  },
-  {
-    name: "Cloud & DevOps",
-    href: "/#cloud-devops",
-  },
-  {
-    name: "UI/UX Design",
-    href: "/#ui-ux-design",
-  },
-  {
-    name: "IT Consulting",
-    href: "/#it-consulting",
-  },
+  "Custom Software Development",
+  "Web Development",
+  "Mobile App Development",
+  "E-commerce & Shopify",
+  "AI & Business Automation",
+  "Cloud & DevOps",
+  "UI/UX Design",
+  "IT Consulting & Support",
 ];
 
-// Common Styles
-
-const linkClass =
-  "text-sm text-slate-400 transition-colors duration-200 hover:text-violet-400";
-
-const socialClass =
-  "flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-400 transition-all duration-300 hover:border-violet-500 hover:bg-violet-500/10 hover:text-violet-400";
+const projects = [
+  { name: "LoanFlow", href: "/projects/loanflow" },
+  { name: "MediTrack", href: "/projects/meditrack" },
+  { name: "PropertyHub", href: "/projects/propertyhub" },
+  { name: "ShopStream", href: "/projects/shopstream" },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer
-      aria-label="Website footer"
-      className="relative isolate overflow-hidden
-                 border-t border-white/10 bg-[#080D1B]"
-    >
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#050914]">
 
-      {/* Background Glow */}
+      <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-violet-600/10 blur-[150px]" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-                   -left-40 bottom-0 -z-10
-                   h-[400px] w-[400px] rounded-full
-                   bg-violet-600/10 blur-[130px]"
-      />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[150px]" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-                   -right-40 top-0 -z-10
-                   h-[400px] w-[400px] rounded-full
-                   bg-cyan-500/10 blur-[130px]"
-      />
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
 
-      {/* Footer CTA */}
+        {/* Premium CTA */}
 
-      <div className="section-container py-12">
+        <div className="flex flex-col justify-between gap-8 border-b border-white/10 py-14 md:flex-row md:items-center lg:py-20">
 
-        <div
-          className="relative overflow-hidden
-                     rounded-3xl border border-violet-500/20
-                     bg-gradient-to-r from-violet-600/10
-                     to-cyan-500/5 p-7 md:p-10"
-        >
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+              Ready to Get Started?
+            </span>
 
-          <div
-            className="relative flex flex-col
-                       items-start justify-between
-                       gap-7 lg:flex-row lg:items-center"
-          >
+            <h2 className="mt-4 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+              Let's Build the Future.
+            </h2>
 
-            <div>
-
-              <p
-                className="mb-3 text-xs font-semibold
-                           uppercase tracking-widest
-                           text-violet-400"
-              >
-                Have a Project in Mind?
-              </p>
-
-              <h2 className="text-3xl font-bold md:text-4xl">
-                Let&apos;s Build Something Great.
-              </h2>
-
-              <p className="mt-3 max-w-xl text-slate-400">
-                Turn your business ideas into digital
-                reality with SYRVEX Technologies.
-              </p>
-
-            </div>
-
-            <Link
-              href="/#contact"
-              className="btn-primary shrink-0"
-            >
-              Start Your Project
-
-              <ArrowUpRight
-                size={20}
-                aria-hidden="true"
-              />
-            </Link>
-
+            <p className="mt-4 text-sm leading-7 text-slate-400">
+              Your next digital transformation starts here.
+            </p>
           </div>
+
+          <Link
+            href="/#contact"
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-violet-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+          >
+            Start Your Project
+            <ArrowUpRight size={19} />
+          </Link>
 
         </div>
 
-      </div>
+        {/* Main Footer */}
 
-      {/* Main Footer */}
-
-      <div className="section-container pb-14">
-
-        <div
-          className="grid grid-cols-1 gap-10
-                     sm:grid-cols-2 lg:grid-cols-4"
-        >
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.2fr_0.8fr]">
 
           {/* Company Information */}
 
           <div>
-
-            <Link
-              href="/"
-              aria-label="SYRVEX Technologies Home"
-              className="inline-block"
-            >
+            <Link href="/">
               <Image
                 src="/brand/logo-dark.svg"
                 alt="SYRVEX Technologies"
-                width={220}
-                height={58}
-                unoptimized
-                className="h-auto w-[210px]"
+                width={200}
+                height={65}
+                className="h-auto w-48"
               />
             </Link>
 
-            <p
-              className="mt-5 text-sm leading-relaxed
-                         text-slate-400"
-            >
-              Engineering the Digital Future.
-              We build scalable software, modern
-              websites and intelligent digital
-              solutions for ambitious businesses.
+            <p className="mt-6 max-w-sm text-sm leading-7 text-slate-400">
+              SYRVEX Technologies delivers modern software,
+              digital products and technology solutions
+              designed around your business requirements.
             </p>
 
-            {/* Social & Repository Links */}
+            <p className="mt-5 text-sm font-semibold text-violet-400">
+              Engineering the Digital Future.
+            </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-
-              <a
-                href="https://github.com/Saurabhk0501/syrvex"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="SYRVEX GitHub Repository"
-                title="GitHub Repository"
-                className={socialClass}
-              >
-                <Code2
-                  size={20}
-                  aria-hidden="true"
-                />
-              </a>
+            <div className="mt-7 space-y-4">
 
               <a
                 href="mailto:hello@syrvex.co.in"
-                aria-label="Email SYRVEX Technologies"
-                title="Email Us"
-                className={socialClass}
+                className="flex items-center gap-3 text-sm text-slate-400 hover:text-white"
               >
-                <Mail
-                  size={20}
-                  aria-hidden="true"
-                />
+                <Mail size={17} className="shrink-0 text-violet-400" />
+                hello@syrvex.co.in
               </a>
 
+              <div className="flex items-center gap-3 text-sm text-slate-400">
+                <MapPin size={17} className="shrink-0 text-violet-400" />
+                Pune, Maharashtra, India
+              </div>
+
               <a
-                href="https://syrvex.co.in"
-                aria-label="SYRVEX Official Website"
-                title="Official Website"
-                className={socialClass}
+                href="https://www.syrvex.co.in"
+                className="flex items-center gap-3 text-sm text-slate-400 hover:text-white"
               >
-                <Globe
-                  size={20}
-                  aria-hidden="true"
-                />
+                <Globe size={17} className="shrink-0 text-violet-400" />
+                www.syrvex.co.in
               </a>
 
             </div>
-
           </div>
 
-          {/* Quick Links */}
-
-          <nav aria-label="Footer quick links">
-
-            <h3 className="mb-6 text-lg font-bold">
-              Quick Links
-            </h3>
-
-            <ul className="space-y-3.5">
-
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-
-                  <Link
-                    href={link.href}
-                    className={linkClass}
-                  >
-                    {link.name}
-                  </Link>
-
-                </li>
-              ))}
-
-            </ul>
-
-          </nav>
-
-          {/* Service Links */}
-
-          <nav aria-label="Footer service links">
-
-            <h3 className="mb-6 text-lg font-bold">
-              Our Services
-            </h3>
-
-            <ul className="space-y-3.5">
-
-              {services.map((service) => (
-                <li key={service.name}>
-
-                  <Link
-                    href={service.href}
-                    className={linkClass}
-                  >
-                    {service.name}
-                  </Link>
-
-                </li>
-              ))}
-
-            </ul>
-
-          </nav>
-
-          {/* Contact Information */}
+          {/* Company Links */}
 
           <div>
 
-            <h3 className="mb-6 text-lg font-bold">
-              Get in Touch
+            <h3 className="mb-6 text-base font-bold text-white">
+              Company
             </h3>
 
-            <div className="space-y-5">
-
-              {/* Email */}
-
-              <a
-                href="mailto:hello@syrvex.co.in"
-                className="group flex items-start gap-3"
-              >
-
-                <div
-                  className="flex h-10 w-10 shrink-0
-                             items-center justify-center
-                             rounded-xl bg-violet-500/10"
-                >
-                  <Mail
-                    size={19}
-                    className="text-violet-400"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <div className="min-w-0">
-
-                  <p className="text-xs text-slate-500">
-                    Email Address
-                  </p>
-
-                  <p
-                    className="mt-1 break-all text-sm
-                               text-slate-300
-                               group-hover:text-violet-400"
+            <ul className="space-y-4">
+              {companyLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-slate-400 transition-colors hover:text-violet-300"
                   >
-                    hello@syrvex.co.in
-                  </p>
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-                </div>
+          </div>
 
-              </a>
+          {/* Services */}
 
-              {/* Location */}
+          <div>
 
-              <div className="flex items-start gap-3">
+            <h3 className="mb-6 text-base font-bold text-white">
+              Our Services
+            </h3>
 
-                <div
-                  className="flex h-10 w-10 shrink-0
-                             items-center justify-center
-                             rounded-xl bg-cyan-500/10"
-                >
-                  <MapPin
-                    size={19}
-                    className="text-cyan-400"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <div>
-
-                  <p className="text-xs text-slate-500">
-                    Our Location
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-300">
-                    Pune, Maharashtra, India
-                  </p>
-
-                </div>
-
-              </div>
-
-              {/* Website */}
-
-              <a
-                href="https://syrvex.co.in"
-                className="group flex items-start gap-3"
-              >
-
-                <div
-                  className="flex h-10 w-10 shrink-0
-                             items-center justify-center
-                             rounded-xl bg-blue-500/10"
-                >
-                  <Globe
-                    size={19}
-                    className="text-blue-400"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <div>
-
-                  <p className="text-xs text-slate-500">
-                    Official Website
-                  </p>
-
-                  <p
-                    className="mt-1 text-sm text-slate-300
-                               group-hover:text-violet-400"
+            <ul className="space-y-4">
+              {services.map((service) => (
+                <li key={service}>
+                  <Link
+                    href="/#services"
+                    className="text-sm text-slate-400 transition-colors hover:text-violet-300"
                   >
-                    syrvex.co.in
-                  </p>
+                    {service}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-                </div>
+          </div>
 
-              </a>
+          {/* Featured Projects */}
 
-              {/* Availability */}
+          <div>
 
-              <div
-                className="inline-flex items-center gap-2
-                           rounded-full border
-                           border-emerald-500/20
-                           bg-emerald-500/5 px-3 py-2"
+            <h3 className="mb-6 text-base font-bold text-white">
+              Featured Projects
+            </h3>
+
+            <ul className="space-y-4">
+              {projects.map((project) => (
+                <li key={project.name}>
+                  <Link
+                    href={project.href}
+                    className="flex items-center gap-2 text-sm text-slate-400 hover:text-violet-300"
+                  >
+                    {project.name}
+                    <ArrowUpRight size={13} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mb-5 mt-9 text-base font-bold text-white">
+              Legal
+            </h3>
+
+            <div className="space-y-4">
+              <Link
+                href="/privacy-policy"
+                className="block text-sm text-slate-400 hover:text-white"
               >
+                Privacy Policy
+              </Link>
 
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full
-                             bg-emerald-400"
-                />
-
-                <span className="text-xs text-emerald-400">
-                  Available for new projects
-                </span>
-
-              </div>
-
+              <Link
+                href="/terms"
+                className="block text-sm text-slate-400 hover:text-white"
+              >
+                Terms & Conditions
+              </Link>
             </div>
 
           </div>
 
         </div>
 
-      </div>
-
-      {/* Bottom Footer */}
-
-      <div className="border-t border-white/10">
+        {/* Brand Wordmark */}
 
         <div
-          className="section-container flex flex-col
-                     items-center justify-between
-                     gap-5 py-6 md:flex-row"
+          aria-hidden="true"
+          className="select-none overflow-hidden border-t border-white/5 py-5 text-center text-[15vw] font-black leading-none tracking-tight text-white/[0.035] lg:text-[160px]"
         >
+          SYRVEX
+        </div>
 
-          {/* Copyright */}
+        {/* Copyright */}
 
-          <p
-            className="text-center text-xs
-                       leading-relaxed text-slate-500
-                       md:text-left"
-          >
-            © {currentYear} SYRVEX Technologies.
+        <div className="flex flex-col items-center justify-between gap-5 border-t border-white/10 py-7 md:flex-row">
+
+          <p className="text-center text-xs text-slate-500 md:text-left">
+            © {new Date().getFullYear()} SYRVEX Technologies.
             All rights reserved.
           </p>
 
-          {/* Legal Navigation */}
+          <p className="text-xs text-slate-500">
+            Designed & Engineered in India.
+          </p>
 
-          <div
-            className="flex flex-wrap items-center
-                       justify-center gap-5"
+          <Link
+            href="/#home"
+            aria-label="Back to top"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition-colors hover:border-violet-500 hover:text-white"
           >
-
-            <Link
-              href="/privacy-policy"
-              className="text-xs text-slate-400
-                         transition-colors
-                         hover:text-violet-400"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/terms"
-              className="text-xs text-slate-400
-                         transition-colors
-                         hover:text-violet-400"
-            >
-              Terms & Conditions
-            </Link>
-
-            {/* Back To Top */}
-
-            <Link
-              href="/#home"
-              aria-label="Back to top"
-              title="Back to top"
-              className="flex h-10 w-10 items-center
-                         justify-center rounded-xl
-                         border border-white/10
-                         bg-white/5 text-violet-400
-                         transition-colors
-                         hover:border-violet-500
-                         hover:bg-violet-500/10"
-            >
-              <ArrowUp
-                size={19}
-                aria-hidden="true"
-              />
-            </Link>
-
-          </div>
+            <ArrowUp size={18} />
+          </Link>
 
         </div>
 
