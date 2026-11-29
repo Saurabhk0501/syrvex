@@ -1,42 +1,17 @@
 
 "use client";
 
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import { ArrowUpRight, Check } from "lucide-react";
 
-import {
-  Code2,
-  Globe,
-  Smartphone,
-  ShoppingCart,
-  Bot,
-  Cloud,
-  Palette,
-  Settings,
-  ArrowUpRight,
-  CheckCircle2,
-  type LucideIcon,
-} from "lucide-react";
-
-interface Service {
-  id: string;
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  color: string;
-  background: string;
-  features: string[];
-}
-
-const services: Service[] = [
+const services = [
   {
-    id: "software-development",
+    number: "01",
     title: "Custom Software Development",
+    image: "/images/services/software.webp",
+    color: "#A78BFA",
     description:
-      "Scalable and reliable software applications designed around your business requirements.",
-    icon: Code2,
-    color: "text-violet-400",
-    background: "bg-violet-500/10",
+      "Scalable, secure and reliable software engineered around your unique business requirements.",
     features: [
       "Enterprise Applications",
       "REST API Development",
@@ -45,13 +20,12 @@ const services: Service[] = [
     ],
   },
   {
-    id: "web-development",
+    number: "02",
     title: "Web Development",
+    image: "/images/services/web.webp",
+    color: "#22D3EE",
     description:
-      "Modern, responsive and high-performance websites that strengthen your digital presence.",
-    icon: Globe,
-    color: "text-cyan-400",
-    background: "bg-cyan-500/10",
+      "Modern, responsive and high-performance digital experiences that strengthen your online presence.",
     features: [
       "Business Websites",
       "Full Stack Web Applications",
@@ -60,13 +34,12 @@ const services: Service[] = [
     ],
   },
   {
-    id: "mobile-development",
+    number: "03",
     title: "Mobile App Development",
+    image: "/images/services/mobile.webp",
+    color: "#60A5FA",
     description:
-      "User-friendly mobile solutions that connect your business with customers on the go.",
-    icon: Smartphone,
-    color: "text-blue-400",
-    background: "bg-blue-500/10",
+      "Intuitive mobile applications designed to connect your business with customers on the go.",
     features: [
       "Android & iOS Applications",
       "Cross-platform Development",
@@ -75,13 +48,12 @@ const services: Service[] = [
     ],
   },
   {
-    id: "ecommerce-development",
+    number: "04",
     title: "E-commerce & Shopify",
+    image: "/images/services/ecommerce.webp",
+    color: "#34D399",
     description:
-      "Modern online stores designed to simplify shopping and support business growth.",
-    icon: ShoppingCart,
-    color: "text-emerald-400",
-    background: "bg-emerald-500/10",
+      "Powerful digital commerce solutions designed to simplify shopping and support business growth.",
     features: [
       "Shopify Store Development",
       "Custom E-commerce Websites",
@@ -90,326 +62,191 @@ const services: Service[] = [
     ],
   },
   {
-    id: "ai-automation",
+    number: "05",
     title: "AI & Business Automation",
+    image: "/images/services/ai.webp",
+    color: "#C084FC",
     description:
-      "Intelligent technology solutions that streamline repetitive tasks and business workflows.",
-    icon: Bot,
-    color: "text-purple-400",
-    background: "bg-purple-500/10",
+      "Intelligent automation solutions that streamline operations and improve business productivity.",
     features: [
-      "AI API Integration",
+      "AI-powered Applications",
       "Workflow Automation",
       "Intelligent Chatbots",
-      "Business Process Automation",
+      "Business Process Integration",
     ],
   },
   {
-    id: "cloud-devops",
+    number: "06",
     title: "Cloud & DevOps",
+    image: "/images/services/cloud.webp",
+    color: "#38BDF8",
     description:
-      "Reliable cloud infrastructure and streamlined deployment processes for modern applications.",
-    icon: Cloud,
-    color: "text-sky-400",
-    background: "bg-sky-500/10",
+      "Reliable cloud infrastructure and automated delivery pipelines built for modern applications.",
     features: [
-      "Azure & AWS Deployment",
+      "Azure & AWS Solutions",
       "CI/CD Pipelines",
-      "Docker Containerization",
-      "Application Monitoring",
+      "Docker & Containers",
+      "Cloud Migration",
     ],
   },
   {
-    id: "ui-ux-design",
+    number: "07",
     title: "UI/UX Design",
+    image: "/images/services/design.webp",
+    color: "#F472B6",
     description:
-      "Clean, intuitive and visually engaging digital experiences focused on usability.",
-    icon: Palette,
-    color: "text-pink-400",
-    background: "bg-pink-500/10",
+      "Meaningful digital experiences that combine intuitive usability with modern visual design.",
     features: [
       "User Interface Design",
-      "Wireframing & Prototyping",
-      "Responsive Design",
+      "User Experience Design",
+      "Interactive Prototyping",
       "Design Systems",
     ],
   },
   {
-    id: "it-consulting",
+    number: "08",
     title: "IT Consulting & Support",
+    image: "/images/services/consulting.webp",
+    color: "#FBBF24",
     description:
-      "Practical technical guidance and ongoing application support for your business.",
-    icon: Settings,
-    color: "text-amber-400",
-    background: "bg-amber-500/10",
+      "Technology guidance and dependable technical support aligned with your business objectives.",
     features: [
-      "Technical Consulting",
-      "Software Maintenance",
-      "Performance Optimization",
-      "Application Modernization",
+      "Technology Consulting",
+      "Solution Architecture",
+      "Application Maintenance",
+      "Technical Support",
     ],
   },
 ];
 
 export default function Services() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="services"
-      aria-labelledby="services-title"
-      className="relative isolate overflow-hidden
-                 section-padding"
+      className="relative overflow-hidden bg-[#080D1B] py-24 lg:py-32"
     >
-      {/* Background Effects */}
+      {/* Background Decoration */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-                   -left-48 top-20 -z-10
-                   h-[450px] w-[450px] rounded-full
-                   bg-violet-600/10 blur-[130px]"
-      />
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-violet-600/10 blur-[150px]" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-                   -right-48 bottom-20 -z-10
-                   h-[450px] w-[450px] rounded-full
-                   bg-cyan-500/10 blur-[130px]"
-      />
+      <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[150px]" />
 
-      <div className="section-container">
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
 
-        {/* Section Header */}
+        {/* Section Heading */}
 
-        <motion.div
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 20 }
-          }
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.5,
-          }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <span
-            className="inline-flex rounded-full
-                       border border-violet-500/20
-                       bg-violet-500/10 px-4 py-2
-                       text-xs font-semibold uppercase
-                       tracking-[0.2em] text-violet-400"
-          >
-            Our Expertise
-          </span>
+        <div className="mb-16 max-w-3xl">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="h-px w-10 bg-violet-500" />
 
-          <h2
-            id="services-title"
-            className="mt-6 text-4xl font-bold
-                       tracking-tight md:text-5xl
-                       lg:text-6xl"
-          >
-            Technology Solutions
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+              Our Expertise
+            </span>
+          </div>
 
-            <span
-              className="mt-2 block bg-gradient-to-r
-                         from-violet-400 to-cyan-400
-                         bg-clip-text text-transparent"
-            >
-              Built for Your Business.
+          <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
+            Technology Solutions.
+            <br />
+
+            <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+              Built for Real Impact.
             </span>
           </h2>
 
-          <p
-            className="mx-auto mt-6 max-w-2xl
-                       text-base leading-relaxed
-                       text-slate-400 md:text-lg"
-          >
-            From concept to deployment, we turn
-            business challenges into powerful
-            digital solutions.
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 lg:text-lg">
+            From innovative digital products to enterprise software,
+            we deliver technology solutions designed around your
+            business ambitions.
           </p>
-        </motion.div>
+        </div>
 
         {/* Services Grid */}
 
-        <div
-          className="mt-16 grid grid-cols-1
-                     gap-6 sm:grid-cols-2
-                     lg:grid-cols-3 xl:grid-cols-4"
-        >
-          {services.map((service, index) => {
-            const Icon = service.icon;
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4">
 
-            return (
-              <motion.article
-                id={service.id}
-                key={service.id}
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 20 }
-                }
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.1,
-                }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.4,
-                  delay: reduceMotion
-                    ? 0
-                    : (index % 4) * 0.08,
-                }}
-                className="group relative flex
-                           h-full flex-col
-                           overflow-hidden rounded-2xl
-                           border border-white/10
-                           bg-[#111827]/80 p-6
-                           transition-colors duration-300
-                           hover:border-violet-500/40"
-              >
+          {services.map((service) => (
+            <article
+              key={service.number}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101625] transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-950/20"
+            >
 
-                {/* Service Icon */}
+              {/* Realistic Service Photography */}
 
-                <div
-                  className={`flex h-14 w-14
-                    items-center justify-center
-                    rounded-2xl ${service.background}`}
-                >
-                  <Icon
-                    size={28}
-                    className={service.color}
-                    aria-hidden="true"
-                  />
-                </div>
+              <div className="relative h-52 w-full overflow-hidden">
 
-                {/* Service Title */}
+                <Image
+                  src={service.image}
+                  alt={`${service.title} technology solution`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                  className="object-cover brightness-90 transition-transform duration-700 group-hover:scale-110"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101625] via-[#080D1B]/10 to-black/20" />
+
+                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-xs font-medium tracking-widest text-white backdrop-blur-md">
+                  {service.number}
+                </span>
+              </div>
+
+              {/* Card Content */}
+
+              <div className="flex flex-1 flex-col px-6 pb-6 pt-3">
 
                 <h3
-                  className="mt-6 text-xl font-bold
-                             leading-snug text-white"
+                  className="min-h-[3.5rem] text-xl font-bold leading-snug text-white"
                 >
                   {service.title}
                 </h3>
 
-                {/* Service Description */}
-
-                <p
-                  className="mt-4 text-sm leading-relaxed
-                             text-slate-400"
-                >
+                <p className="mt-3 min-h-[6rem] text-sm leading-7 text-slate-400">
                   {service.description}
                 </p>
 
-                {/* Service Features */}
+                <ul className="mb-7 mt-5 space-y-3">
 
-                <ul className="my-6 space-y-3">
                   {service.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start
-                                 gap-2 text-xs
-                                 leading-relaxed
-                                 text-slate-300"
+                      className="flex items-start gap-2.5 text-sm text-slate-300"
                     >
-                      <CheckCircle2
-                        size={16}
-                        className="mt-0.5 shrink-0
-                                   text-emerald-400"
-                        aria-hidden="true"
+                      <Check
+                        size={15}
+                        strokeWidth={2.5}
+                        className="mt-0.5 shrink-0"
+                        style={{ color: service.color }}
                       />
 
-                      {feature}
+                      <span>{feature}</span>
                     </li>
                   ))}
+
                 </ul>
 
-                {/* Service CTA */}
+                {/* Card Footer */}
 
-                <div
-                  className="mt-auto border-t
-                             border-white/10 pt-5"
-                >
-                  <Link
-                    href="/#contact"
-                    aria-label={`Discuss ${service.title}`}
-                    className={`flex items-center
-                      justify-between gap-2
-                      text-sm font-semibold
-                      ${service.color}`}
+                <div className="mt-auto border-t border-white/10 pt-5">
+
+                  <a
+                    href="#contact"
+                    style={{ color: service.color }}
+                    className="flex items-center justify-between gap-2 text-sm font-semibold"
                   >
                     Discuss Your Project
 
                     <ArrowUpRight
                       size={18}
-                      className="shrink-0
-                                 transition-transform
-                                 group-hover:-translate-y-1
-                                 group-hover:translate-x-1"
+                      className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                     />
-                  </Link>
+                  </a>
+
                 </div>
 
-              </motion.article>
-            );
-          })}
-        </div>
+              </div>
 
-        {/* Bottom Call To Action */}
+            </article>
+          ))}
 
-        <div
-          className="relative mt-14 overflow-hidden
-                     rounded-3xl border border-violet-500/20
-                     bg-[#111827] px-6 py-10
-                     md:px-12 md:py-12"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute
-                       right-0 top-0 h-64 w-64
-                       rounded-full bg-violet-600/10
-                       blur-[100px]"
-          />
-
-          <div
-            className="relative flex flex-col
-                       items-start justify-between
-                       gap-8 lg:flex-row lg:items-center"
-          >
-            <div>
-              <h3
-                className="text-2xl font-bold
-                           md:text-3xl"
-              >
-                Have a unique project in mind?
-              </h3>
-
-              <p
-                className="mt-3 max-w-xl
-                           leading-relaxed text-slate-400"
-              >
-                Tell us about your business requirements.
-                We can help you explore the right
-                technology solution for your project.
-              </p>
-            </div>
-
-            <Link
-              href="/#contact"
-              className="btn-primary shrink-0"
-            >
-              Let&apos;s Discuss Your Project
-
-              <ArrowUpRight size={20} />
-            </Link>
-          </div>
         </div>
 
       </div>

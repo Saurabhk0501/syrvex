@@ -1,9 +1,11 @@
-﻿import type { MetadataRoute } from "next";
+﻿
+import type { MetadataRoute } from "next";
+import { projects } from "../lib/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://syrvex.co.in";
+  const baseUrl = "https://www.syrvex.co.in";
 
-  return [
+  const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       changeFrequency: "weekly",
@@ -11,13 +13,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      changeFrequency: "monthly",
+      changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      changeFrequency: "monthly",
+      changeFrequency: "yearly",
       priority: 0.3,
     },
   ];
+
+  const projectPages: MetadataRoute.Sitemap =
+    projects.map((project) => ({
+      url: `${baseUrl}/projects/${project.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }));
+
+  return [...staticPages, ...projectPages];
 }

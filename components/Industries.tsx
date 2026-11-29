@@ -1,103 +1,84 @@
 
-import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
-import {
-  HeartPulse,
-  Landmark,
-  Building2,
-  ShoppingBag,
-  GraduationCap,
-  Building,
-  ArrowUpRight,
-  type LucideIcon,
-} from "lucide-react";
-
-interface Industry {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  color: string;
-  background: string;
-  solutions: string[];
-}
-
-const industries: Industry[] = [
+const industries = [
   {
+    number: "01",
     title: "Healthcare",
+    subtitle: "Digital Healthcare Solutions",
+    image: "/images/industries/healthcare.webp",
     description:
-      "Digital solutions designed to simplify healthcare operations and improve accessibility.",
-    icon: HeartPulse,
-    color: "text-cyan-400",
-    background: "bg-cyan-500/10",
-    solutions: [
-      "Healthcare Management Systems",
+      "Technology solutions designed to simplify healthcare operations, improve patient experiences and support secure data management.",
+    features: [
+      "Hospital Management",
       "Patient Portals",
-      "Appointment Management",
+      "Healthcare Analytics",
     ],
   },
   {
+    number: "02",
     title: "Banking & FinTech",
+    subtitle: "Secure Financial Technology",
+    image: "/images/industries/banking.webp",
     description:
-      "Software solutions for financial operations, customer workflows and data management.",
-    icon: Landmark,
-    color: "text-violet-400",
-    background: "bg-violet-500/10",
-    solutions: [
-      "Loan Management Systems",
-      "Financial Dashboards",
-      "Payment Integrations",
+      "Reliable financial technology solutions focused on operational efficiency, secure transactions and digital experiences.",
+    features: [
+      "Loan Management",
+      "Payment Integration",
+      "Financial Automation",
     ],
   },
   {
+    number: "03",
     title: "Real Estate",
+    subtitle: "Intelligent Property Solutions",
+    image: "/images/industries/realestate.webp",
     description:
-      "Modern digital platforms for property management and real estate businesses.",
-    icon: Building2,
-    color: "text-blue-400",
-    background: "bg-blue-500/10",
-    solutions: [
+      "Modern digital platforms designed to streamline property operations and improve tenant and customer experiences.",
+    features: [
       "Property Management",
-      "Property Listing Platforms",
       "Resident Portals",
+      "Real Estate Platforms",
     ],
   },
   {
+    number: "04",
     title: "Retail & E-commerce",
+    subtitle: "Connected Commerce",
+    image: "/images/industries/retail.webp",
     description:
-      "Connected digital shopping experiences and business management solutions.",
-    icon: ShoppingBag,
-    color: "text-emerald-400",
-    background: "bg-emerald-500/10",
-    solutions: [
-      "E-commerce Websites",
+      "Digital commerce platforms that connect customers, products, inventory and business operations.",
+    features: [
+      "Online Stores",
       "Inventory Management",
       "Order Management",
     ],
   },
   {
+    number: "05",
     title: "Education",
+    subtitle: "Digital Learning Solutions",
+    image: "/images/industries/education.webp",
     description:
-      "Accessible digital tools to support learning and institutional administration.",
-    icon: GraduationCap,
-    color: "text-amber-400",
-    background: "bg-amber-500/10",
-    solutions: [
+      "Accessible digital learning platforms designed to support educational institutions, educators and students.",
+    features: [
       "Learning Platforms",
-      "Student Management",
-      "Educational Portals",
+      "Student Portals",
+      "Education Management",
     ],
   },
   {
+    number: "06",
     title: "Small & Medium Businesses",
+    subtitle: "Business Digital Transformation",
+    image: "/images/industries/business.webp",
     description:
-      "Practical and scalable technology solutions for growing businesses.",
-    icon: Building,
-    color: "text-pink-400",
-    background: "bg-pink-500/10",
-    solutions: [
+      "Flexible technology solutions that help growing businesses simplify workflows and strengthen their digital presence.",
+    features: [
       "Business Websites",
-      "CRM Applications",
       "Workflow Automation",
+      "Custom CRM Solutions",
     ],
   },
 ];
@@ -106,134 +87,180 @@ export default function Industries() {
   return (
     <section
       id="industries"
-      aria-labelledby="industries-title"
-      className="relative isolate overflow-hidden
-                 border-y border-white/5 section-padding"
+      className="relative overflow-hidden bg-[#0B1020] py-24 lg:py-32"
     >
-      <div className="section-container">
+      {/* Ambient Background */}
 
-        {/* Section Header */}
+      <div className="pointer-events-none absolute -left-48 top-24 h-[500px] w-[500px] rounded-full bg-violet-600/10 blur-[160px]" />
 
-        <div className="mx-auto max-w-3xl text-center">
+      <div className="pointer-events-none absolute -right-48 bottom-0 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[160px]" />
 
-          <span
-            className="inline-flex rounded-full
-                       border border-violet-500/20
-                       bg-violet-500/10 px-4 py-2
-                       text-xs font-semibold uppercase
-                       tracking-[0.2em] text-violet-400"
-          >
-            Industry Solutions
-          </span>
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
 
-          <h2
-            id="industries-title"
-            className="mt-6 text-4xl font-bold
-                       tracking-tight md:text-5xl"
-          >
-            Technology Across
+        {/* Section Heading */}
 
-            <span
-              className="mt-2 block bg-gradient-to-r
-                         from-violet-400 to-cyan-400
-                         bg-clip-text text-transparent"
-            >
-              Industries.
+        <div className="mb-16 max-w-4xl">
+
+          <div className="mb-5 flex items-center gap-3">
+
+            <span className="h-px w-10 bg-violet-500" />
+
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+              Industries We Serve
             </span>
+
+          </div>
+
+          <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
+
+            Industry Expertise.
+
+            <span className="mt-2 block bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+              Technology Without Limits.
+            </span>
+
           </h2>
 
-          <p
-            className="mt-6 text-base leading-relaxed
-                       text-slate-400 md:text-lg"
-          >
-            Explore how custom technology solutions
-            can address the unique challenges of
-            different business sectors.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400 lg:text-lg">
+            Every industry has unique challenges.
+            We design technology solutions around
+            business requirements, industry workflows
+            and long-term digital growth.
           </p>
 
         </div>
 
-        {/* Industry Cards */}
+        {/* Industry Photography Grid */}
 
-        <div
-          className="mt-14 grid grid-cols-1
-                     gap-6 sm:grid-cols-2
-                     lg:grid-cols-3"
-        >
-          {industries.map((industry) => {
-            const Icon = industry.icon;
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
 
-            return (
-              <article
-                key={industry.title}
-                className="group flex flex-col
-                           rounded-2xl border
-                           border-white/10
-                           bg-[#111827]/80 p-7
-                           transition-colors duration-300
-                           hover:border-violet-500/40"
-              >
+          {industries.map((industry) => (
 
-                <div
-                  className={`flex h-14 w-14
-                    items-center justify-center
-                    rounded-2xl ${industry.background}`}
-                >
-                  <Icon
-                    size={28}
-                    className={industry.color}
-                    aria-hidden="true"
-                  />
-                </div>
+            <article
+              key={industry.number}
+              className="group relative flex min-h-[460px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-[#101625] transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/50 hover:shadow-2xl hover:shadow-violet-950/30"
+            >
 
-                <h3 className="mt-6 text-xl font-bold">
+              {/* Full Background Photography */}
+
+              <Image
+                src={industry.image}
+                alt={`${industry.title} industry illustration`}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+
+              {/* Cinematic Overlay */}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080D1B] via-[#080D1B]/90 to-black/10" />
+
+              <div className="absolute inset-0 bg-gradient-to-r from-[#080D1B]/30 to-transparent" />
+
+              {/* Industry Number */}
+
+              <div className="absolute left-6 top-6">
+
+                <span className="rounded-full border border-white/20 bg-black/30 px-4 py-2 text-xs font-medium tracking-widest text-white backdrop-blur-lg">
+                  {industry.number} / INDUSTRY
+                </span>
+
+              </div>
+
+              {/* Industry Content */}
+
+              <div className="relative z-10 p-7 lg:p-8">
+
+                <span className="text-xs font-semibold uppercase tracking-widest text-violet-300">
+                  {industry.subtitle}
+                </span>
+
+                <h3 className="mt-3 text-2xl font-bold leading-tight text-white lg:text-3xl">
                   {industry.title}
                 </h3>
 
-                <p
-                  className="mt-4 text-sm leading-relaxed
-                             text-slate-400"
-                >
+                <p className="mt-4 text-sm leading-7 text-slate-300">
                   {industry.description}
                 </p>
 
-                <ul className="my-6 space-y-3">
-                  {industry.solutions.map((solution) => (
-                    <li
-                      key={solution}
-                      className="flex items-center gap-3
-                                 text-sm text-slate-300"
+                {/* Related Solutions */}
+
+                <div className="mt-5 flex flex-wrap gap-2">
+
+                  {industry.features.map((feature) => (
+
+                    <span
+                      key={feature}
+                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs text-slate-200 backdrop-blur-sm"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0
-                                   rounded-full bg-violet-400"
-                      />
+                      {feature}
+                    </span>
 
-                      {solution}
-                    </li>
                   ))}
-                </ul>
 
-                <Link
-                  href="/#contact"
-                  aria-label={`Discuss ${industry.title} solutions`}
-                  className={`mt-auto flex items-center
-                    justify-between border-t
-                    border-white/10 pt-5
-                    text-sm font-semibold ${industry.color}`}
-                >
-                  Discuss Your Requirements
+                </div>
 
-                  <ArrowUpRight size={18} />
-                </Link>
+                {/* CTA */}
 
-              </article>
-            );
-          })}
+                <div className="mt-7 border-t border-white/15 pt-5">
+
+                  <a
+                    href="#contact"
+                    className="flex items-center justify-between text-sm font-semibold text-violet-300 transition-colors hover:text-white"
+                  >
+
+                    Discuss Industry Solutions
+
+                    <ArrowUpRight
+                      size={19}
+                      className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
+
+                  </a>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          ))}
+
+        </div>
+
+        {/* Industry CTA */}
+
+        <div className="mt-14 flex flex-col justify-between gap-7 rounded-2xl border border-white/10 bg-gradient-to-r from-violet-500/10 to-cyan-500/5 p-8 md:flex-row md:items-center lg:p-10">
+
+          <div>
+
+            <h3 className="text-2xl font-bold text-white">
+              Don't See Your Industry?
+            </h3>
+
+            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">
+              We can explore custom technology solutions
+              based on your specific business challenges
+              and requirements.
+            </p>
+
+          </div>
+
+          <a
+            href="#contact"
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-violet-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+          >
+
+            Let's Discuss Your Business
+
+            <ArrowUpRight size={18} />
+
+          </a>
+
         </div>
 
       </div>
+
     </section>
   );
 }
