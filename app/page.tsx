@@ -6,6 +6,10 @@ import Process from '@/components/Process'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
+import About from "@/components/About";
+import Technologies from "@/components/Technologies";
+import Industries from "@/components/Industries";
+
 
 export default function Home() {
   return (
@@ -13,8 +17,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Services />
-        <Portfolio />
+<Services />
+<About />
+<Technologies />
+<Industries />
+<Portfolio />
         <Process />
         <Contact />
       </main>
