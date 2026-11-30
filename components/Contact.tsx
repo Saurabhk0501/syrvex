@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import Image from "next/image";
@@ -187,7 +187,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden bg-[#080D1B] py-24 text-white lg:py-32"
+      className="relative isolate scroll-mt-28 overflow-hidden bg-[#080D1B] py-24 text-white lg:scroll-mt-32 lg:py-32"
     >
 
       {/* Ambient Background */}
@@ -740,3 +740,4 @@ export default function Contact() {
     </section>
   );
 }
+
